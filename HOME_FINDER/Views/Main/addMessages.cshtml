@@ -1,0 +1,91 @@
+﻿    @model HOME_FINDER.Models.Messages
+    @{
+        ViewData["Title"] = "Messages";
+        Layout = "~/Views/Shared/_Layout.cshtml";
+    }
+    @* dd 
+
+    in should have used home page to to the get and thepost not another page like addmessage 
+    *@
+
+    <section class="site-section bg-light bg-image" id="contact-section">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-12 text-center">
+                    <h2 class="section-title mb-3">Contact Us</h2>
+                    @if (TempData["SuccessMessage"] != null)
+                    {
+                        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+                    }
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-7 mb-5">
+                    <form asp-controller="Main" asp-action="addMessages" method="post" class="p-5 bg-white">
+                        @Html.AntiForgeryToken()
+
+                        <div class="row form-group">
+                            <div class="col-md-6 mb-3 mb-md-0">
+                                <label asp-for="First_Name" class="text-black"></label>
+                                <input asp-for="First_Name" class="form-control" />
+                                <span asp-validation-for="First_Name" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Last_Name" class="text-black"></label>
+                                <input asp-for="Last_Name" class="form-control" />
+                                <span asp-validation-for="Last_Name" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="row form-group">
+                            <div class="col-md-12">
+                                <label asp-for="Email" class="text-black"></label>
+                                <input asp-for="Email" class="form-control" />
+                                <span asp-validation-for="Email" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="row form-group">
+                            <div class="col-md-12">
+                                <label asp-for="Subject" class="text-black"></label>
+                                <input asp-for="Subject" class="form-control" />
+                                <span asp-validation-for="Subject" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="row form-group">
+                            <div class="col-md-12">
+                                <label asp-for="MessageText" class="text-black"></label>
+                                <textarea asp-for="MessageText" cols="30" rows="7" class="form-control"></textarea>
+                                <span asp-validation-for="MessageText" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="row form-group">
+                            <div class="col-md-12">
+                                <input type="submit" value="Send Message" class="btn btn-primary btn-md text-white">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="col-md-5">
+                    <div class="p-4 mb-3 bg-white">
+                        <p class="mb-0 font-weight-bold">Address</p>
+                        <p class="mb-4">203 Fake St. Mountain View, San Francisco, California, USA</p>
+
+                        <p class="mb-0 font-weight-bold">Phone</p>
+                        <p class="mb-4"><a href="#">+1 232 3235 324</a></p>
+
+                        <p class="mb-0 font-weight-bold">Email Address</p>
+                        <p class="mb-0"><a href="#">youremail@domain.com</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    @section Scripts {
+        @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    }
